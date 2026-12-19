@@ -3,37 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mangal House Turkestan — Чёрно-белый QR-постер A5</title>
+  <title>Mangal House — Чёрно-белый QR-постер A5</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    @page {
-      size: A5 portrait;
-      margin: 0;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    @page { size: A5 portrait; margin: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 148mm;
-      height: 210mm;
-      background: #ffffff;
-      color: #000000;
+      width: 148mm; height: 210mm;
+      background: #ffffff; color: #000000;
       font-family: "Manrope", system-ui, -apple-system, sans-serif;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
       overflow: hidden;
     }
-
+    
     .poster {
       width: 148mm;
       height: 210mm;
-      padding: 8.5mm 9mm 9.5mm;
+      padding: 8.5mm 9mm 9mm;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -41,9 +29,9 @@
       justify-content: space-between;
       text-align: center;
       background: #ffffff;
+      overflow: hidden;
     }
 
-    /* Crisp double editorial border */
     .frame {
       position: absolute;
       inset: 4.5mm;
@@ -60,7 +48,6 @@
       border-radius: 3.6mm;
     }
 
-    /* Minimal monochrome snowflake accents */
     .snow-layer {
       position: absolute;
       inset: 0;
@@ -68,14 +55,12 @@
       z-index: 1;
     }
 
-    /* Bold black header plate so the real logo & Santa hat pop razor-sharp on B&W paper */
     .header {
       margin-top: 2mm;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3.2mm;
       position: relative;
       z-index: 3;
     }
@@ -84,7 +69,7 @@
       width: 122mm;
       background: #000000;
       border-radius: 4.5mm;
-      padding: 4.5mm 6mm 3.8mm;
+      padding: 5.5mm 6mm 4.5mm;
       position: relative;
       overflow: hidden;
       display: flex;
@@ -92,7 +77,6 @@
       align-items: center;
     }
 
-    /* Subtle festive bulb row inside black header */
     .bulbs {
       position: absolute;
       top: 0;
@@ -123,43 +107,27 @@
     .bulb:nth-child(2n) { margin-top: 3mm; }
 
     .logo-img {
-      width: 108mm;
+      width: 109mm;
       height: auto;
       display: block;
-      margin-top: 2.5mm;
+      margin-top: 2.2mm;
       position: relative;
       z-index: 1;
       filter: grayscale(1) contrast(1.18) brightness(1.06);
     }
 
-    .season-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 2.4mm;
-      padding: 1.5mm 5mm;
-      border-radius: 999px;
-      border: 0.5mm solid #000000;
-      background: #ffffff;
-      color: #000000;
-      font-size: 2.9mm;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    /* Giant high-contrast QR stage */
     .qr-section {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3mm;
+      gap: 3.5mm;
       position: relative;
       z-index: 3;
     }
 
     .qr-wrap {
       position: relative;
-      padding: 4mm;
+      padding: 4.2mm;
       border-radius: 6.5mm;
       background: #ffffff;
       border: 0.9mm solid #000000;
@@ -167,8 +135,8 @@
 
     .corner {
       position: absolute;
-      width: 10mm;
-      height: 10mm;
+      width: 10.5mm;
+      height: 10.5mm;
       border-color: #000000;
       border-style: solid;
       border-width: 0;
@@ -179,8 +147,8 @@
     .corner--br { bottom: -1.8mm; right: -1.8mm; border-bottom-width: 1.6mm; border-right-width: 1.6mm; border-bottom-right-radius: 7.5mm; }
 
     .qr-plate {
-      width: 66mm;
-      height: 66mm;
+      width: 74mm;
+      height: 74mm;
       background: #ffffff;
       position: relative;
       display: grid;
@@ -191,48 +159,38 @@
       height: 100%;
       display: block;
     }
-    .qr-plate path[stroke] {
-      stroke: #000000;
-    }
 
     .qr-badge {
       position: absolute;
-      width: 12.5mm;
-      height: 12.5mm;
-      border-radius: 2.8mm;
+      width: 13mm;
+      height: 13mm;
+      border-radius: 3mm;
       background: #000000;
-      border: 1mm solid #ffffff;
+      border: 1.1mm solid #ffffff;
       display: grid;
       place-items: center;
     }
     .qr-badge svg {
-      width: 7mm;
-      height: 7mm;
+      width: 7.4mm;
+      height: 7.4mm;
     }
 
     .scan-cta {
-      font-size: 5.2mm;
+      font-size: 5.3mm;
       font-weight: 800;
       letter-spacing: 0.03em;
       text-transform: uppercase;
       color: #000000;
-      margin-top: 1mm;
-    }
-    .scan-sub {
-      margin-top: -1.6mm;
-      font-size: 3.1mm;
-      font-weight: 600;
-      color: #222222;
+      margin-top: 1.2mm;
     }
 
-    /* Footer */
     .footer {
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2.8mm;
-      margin-bottom: 1mm;
+      gap: 3.6mm;
+      margin-bottom: 2mm;
       position: relative;
       z-index: 3;
     }
@@ -241,56 +199,57 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 3.2mm;
+      flex-wrap: wrap;
+      gap: 2.4mm;
+      max-width: 122mm;
     }
 
     .chip {
       display: inline-flex;
       align-items: center;
-      gap: 1.8mm;
-      padding: 1.6mm 3.4mm;
+      gap: 1.5mm;
+      padding: 1.4mm 2.8mm;
       border-radius: 999px;
-      border: 0.5mm solid #000000;
+      border: 0.45mm solid #000000;
       background: #ffffff;
-      font-size: 3.1mm;
+      font-size: 2.8mm;
       font-weight: 800;
       color: #000000;
     }
 
     .chip svg {
-      width: 4.4mm;
-      height: 4.4mm;
+      width: 3.8mm;
+      height: 3.8mm;
       display: block;
     }
 
-    .contest-strip {
-      width: 122mm;
+    .phone-strip {
+      width: 112mm;
       background: #000000;
       color: #ffffff;
-      border-radius: 3.5mm;
-      padding: 3.2mm 4.8mm;
-      font-size: 3.2mm;
-      line-height: 1.35;
-      font-weight: 600;
-    }
-    .contest-strip strong {
+      border-radius: 999px;
+      padding: 3.2mm 6mm;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3mm;
+      font-size: 5.2mm;
       font-weight: 800;
-      letter-spacing: 0.02em;
-    }
-
-    .review-line {
-      font-size: 3mm;
-      font-weight: 700;
-      color: #000000;
       letter-spacing: 0.04em;
     }
+    .phone-strip svg {
+      width: 5.8mm;
+      height: 5.8mm;
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body>
+  
   <main class="poster">
     <div class="frame" aria-hidden="true"></div>
 
-    <!-- Clean vector black-ink snowflakes & sparkles -->
     <svg class="snow-layer" viewBox="0 0 148 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <g stroke="#000000" stroke-width="0.45" stroke-linecap="round" opacity="0.28">
         <g transform="translate(15,82) scale(1.05)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
@@ -300,11 +259,11 @@
         <g transform="translate(21,152) scale(0.6)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
         <g transform="translate(127,154) scale(0.6)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
       </g>
-      <g fill="#000000" opacity="0.45">
+      <g fill="#000000" opacity="0.42">
         <circle cx="17" cy="105" r="0.75"/>
         <circle cx="131" cy="110" r="0.75"/>
-        <circle cx="11" cy="69" r="0.6"/>
-        <circle cx="137" cy="68" r="0.6"/>
+        <circle cx="11" cy="64" r="0.6"/>
+        <circle cx="137" cy="63" r="0.6"/>
         <path d="M12 100l0.8 1.8 1.8 0.8-1.8 0.8-0.8 1.8-0.8-1.8-1.8-0.8 1.8-0.8z"/>
         <path d="M135 103l0.8 1.8 1.8 0.8-1.8 0.8-0.8 1.8-0.8-1.8-1.8-0.8 1.8-0.8z"/>
       </g>
@@ -320,10 +279,9 @@
         </div>
         <img class="logo-img" src="assets/mangal-logo-santa-bw.png" alt="Mangal House" />
       </div>
-      <span class="season-pill">✦ г. Туркестан · С Новым годом ✦</span>
     </header>
 
-    <section class="qr-section" aria-label="QR-код Mangal House Turkestan">
+    <section class="qr-section" aria-label="QR-код Mangal House">
       <div class="qr-wrap">
         <span class="corner corner--tl" aria-hidden="true"></span>
         <span class="corner corner--tr" aria-hidden="true"></span>
@@ -340,7 +298,6 @@
       </div>
 
       <p class="scan-cta">Наведите камеру телефона</p>
-      <p class="scan-sub">2ГИС · TikTok · Instagram в одном месте</p>
     </section>
 
     <footer class="footer">
@@ -351,6 +308,12 @@
             <path fill="#ffffff" d="M3162.72 992.2c1091.4,0 1832.2,840.1 1832.2,1746.3 0,363.8 -79.4,681.3 -264.6,1078.2 -1084.8,0 -1283.2,721 -1329.5,1203.9l-33.1 337.3 -410 -0.1 -33.1 -337.3c-46.3,-482.9 -244.7,-1203.9 -1329.5,-1203.9 -185.2,-396.9 -264.6,-714.4 -264.6,-1078.2 0,-906.2 740.8,-1746.3 1832.2,-1746.3l0 0.1z"/>
           </svg>
           2ГИС
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#000000" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          WhatsApp
         </span>
         <span class="chip">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -368,12 +331,14 @@
         </span>
       </div>
 
-      <div class="contest-strip">
-        <strong>★ Проводится конкурс!</strong> Подробности под последним постом в Instagram.
+      <div class="phone-strip">
+        <svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        <span>+7 707 577 94 94</span>
       </div>
-
-      <p class="review-line">2ГИС: напишите отзыв! &nbsp;·&nbsp; @mangalhouse_turkestan</p>
     </footer>
   </main>
+
 </body>
 </html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mangal House — A4 (два постера A5 для резки пополам)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 landscape; margin: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 297mm; height: 210mm;
+      background: #ffffff; color: #000000;
+      font-family: "Manrope", system-ui, -apple-system, sans-serif;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      overflow: hidden;
+    }
+    .sheet {
+      width: 297mm;
+      height: 210mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      position: relative;
+      background: #ffffff;
+    }
+    .slot {
+      width: 148.5mm;
+      height: 210mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cut-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 148.5mm;
+      border-left: 0.35mm dashed #666666;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .scissor {
+      position: absolute;
+      left: 148.5mm;
+      transform: translateX(-50%);
+      background: #ffffff;
+      padding: 1mm 0;
+      font-size: 3.4mm;
+      line-height: 1;
+      color: #444444;
+      z-index: 11;
+    }
+    .scissor--top { top: 1mm; }
+    .scissor--bottom { bottom: 1mm; }
+    
+    .poster {
+      width: 148mm;
+      height: 210mm;
+      padding: 8.5mm 9mm 9mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .frame {
+      position: absolute;
+      inset: 4.5mm;
+      border: 0.9mm solid #000000;
+      border-radius: 5mm;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 1.6mm;
+      border: 0.3mm dashed #000000;
+      border-radius: 3.6mm;
+    }
+
+    .snow-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .header {
+      margin-top: 2mm;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    .logo-plate {
+      width: 122mm;
+      background: #000000;
+      border-radius: 4.5mm;
+      padding: 5.5mm 6mm 4.5mm;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .bulbs {
+      position: absolute;
+      top: 0;
+      left: 4mm;
+      right: 4mm;
+      height: 5.5mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .bulbs::before {
+      content: "";
+      position: absolute;
+      top: 0.8mm;
+      left: -2mm;
+      right: -2mm;
+      height: 2.2mm;
+      border-bottom: 0.25mm solid #777777;
+      border-radius: 50%;
+    }
+    .bulb {
+      width: 2.1mm;
+      height: 2.7mm;
+      margin-top: 2.2mm;
+      border-radius: 50% 50% 44% 44%;
+      background: #ffffff;
+    }
+    .bulb:nth-child(2n) { margin-top: 3mm; }
+
+    .logo-img {
+      width: 109mm;
+      height: auto;
+      display: block;
+      margin-top: 2.2mm;
+      position: relative;
+      z-index: 1;
+      filter: grayscale(1) contrast(1.18) brightness(1.06);
+    }
+
+    .qr-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3.5mm;
+      position: relative;
+      z-index: 3;
+    }
+
+    .qr-wrap {
+      position: relative;
+      padding: 4.2mm;
+      border-radius: 6.5mm;
+      background: #ffffff;
+      border: 0.9mm solid #000000;
+    }
+
+    .corner {
+      position: absolute;
+      width: 10.5mm;
+      height: 10.5mm;
+      border-color: #000000;
+      border-style: solid;
+      border-width: 0;
+    }
+    .corner--tl { top: -1.8mm; left: -1.8mm; border-top-width: 1.6mm; border-left-width: 1.6mm; border-top-left-radius: 7.5mm; }
+    .corner--tr { top: -1.8mm; right: -1.8mm; border-top-width: 1.6mm; border-right-width: 1.6mm; border-top-right-radius: 7.5mm; }
+    .corner--bl { bottom: -1.8mm; left: -1.8mm; border-bottom-width: 1.6mm; border-left-width: 1.6mm; border-bottom-left-radius: 7.5mm; }
+    .corner--br { bottom: -1.8mm; right: -1.8mm; border-bottom-width: 1.6mm; border-right-width: 1.6mm; border-bottom-right-radius: 7.5mm; }
+
+    .qr-plate {
+      width: 74mm;
+      height: 74mm;
+      background: #ffffff;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .qr-plate svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-badge {
+      position: absolute;
+      width: 13mm;
+      height: 13mm;
+      border-radius: 3mm;
+      background: #000000;
+      border: 1.1mm solid #ffffff;
+      display: grid;
+      place-items: center;
+    }
+    .qr-badge svg {
+      width: 7.4mm;
+      height: 7.4mm;
+    }
+
+    .scan-cta {
+      font-size: 5.3mm;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #000000;
+      margin-top: 1.2mm;
+    }
+
+    .footer {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3.6mm;
+      margin-bottom: 2mm;
+      position: relative;
+      z-index: 3;
+    }
+
+    .channels {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2.4mm;
+      max-width: 122mm;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      padding: 1.4mm 2.8mm;
+      border-radius: 999px;
+      border: 0.45mm solid #000000;
+      background: #ffffff;
+      font-size: 2.8mm;
+      font-weight: 800;
+      color: #000000;
+    }
+
+    .chip svg {
+      width: 3.8mm;
+      height: 3.8mm;
+      display: block;
+    }
+
+    .phone-strip {
+      width: 112mm;
+      background: #000000;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 3.2mm 6mm;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3mm;
+      font-size: 5.2mm;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .phone-strip svg {
+      width: 5.8mm;
+      height: 5.8mm;
+      flex-shrink: 0;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="slot">
+  <main class="poster">
+    <div class="frame" aria-hidden="true"></div>
+
+    <svg class="snow-layer" viewBox="0 0 148 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g stroke="#000000" stroke-width="0.45" stroke-linecap="round" opacity="0.28">
+        <g transform="translate(15,82) scale(1.05)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(133,86) scale(0.95)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(14,126) scale(0.85)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(134,132) scale(0.9)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(21,152) scale(0.6)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(127,154) scale(0.6)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+      </g>
+      <g fill="#000000" opacity="0.42">
+        <circle cx="17" cy="105" r="0.75"/>
+        <circle cx="131" cy="110" r="0.75"/>
+        <circle cx="11" cy="64" r="0.6"/>
+        <circle cx="137" cy="63" r="0.6"/>
+        <path d="M12 100l0.8 1.8 1.8 0.8-1.8 0.8-0.8 1.8-0.8-1.8-1.8-0.8 1.8-0.8z"/>
+        <path d="M135 103l0.8 1.8 1.8 0.8-1.8 0.8-0.8 1.8-0.8-1.8-1.8-0.8 1.8-0.8z"/>
+      </g>
+    </svg>
+
+    <header class="header">
+      <div class="logo-plate">
+        <div class="bulbs" aria-hidden="true">
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        </div>
+        <img class="logo-img" src="assets/mangal-logo-santa-bw.png" alt="Mangal House" />
+      </div>
+    </header>
+
+    <section class="qr-section" aria-label="QR-код Mangal House">
+      <div class="qr-wrap">
+        <span class="corner corner--tl" aria-hidden="true"></span>
+        <span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span>
+        <span class="corner corner--br" aria-hidden="true"></span>
+        <div class="qr-plate">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h45v45H0z"/><path stroke="#000000" d="M2 2.5h7m1 0h1m2 0h5m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h7M2 3.5h1m5 0h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m2 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h1m1 0h2m4 0h2m3 0h3m2 0h7m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m4 0h1m2 0h1m2 0h1m3 0h1m2 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h5m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m1 0h2m3 0h1m2 0h1m1 0h1m1 0h8m4 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h1m2 0h2m2 0h2m4 0h3m2 0h2m2 0h1m1 0h1M4 10.5h3m1 0h1m1 0h8m1 0h2m1 0h1m3 0h2m2 0h2m3 0h3m2 0h3M3 11.5h1m1 0h3m1 0h2m1 0h1m3 0h4m1 0h1m2 0h1m1 0h1m1 0h1m1 0h9m1 0h3M3 12.5h1m4 0h1m1 0h1m1 0h1m3 0h6m1 0h2m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1M2 13.5h1m2 0h1m3 0h5m3 0h1m1 0h7m1 0h1m4 0h4m1 0h3m1 0h2M5 14.5h1m1 0h2m4 0h2m1 0h2m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h3M3 15.5h2m1 0h1m2 0h1m2 0h3m3 0h6m1 0h2m2 0h2m4 0h2m1 0h2m1 0h2M2 16.5h2m2 0h3m5 0h2m2 0h3m2 0h1m3 0h2m5 0h2m1 0h2m1 0h1M2 17.5h1m2 0h3m4 0h1m4 0h1m2 0h3m1 0h1m2 0h2m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1M4 18.5h1m1 0h3m1 0h1m1 0h1m1 0h5m1 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1M3 19.5h5m1 0h1m3 0h2m3 0h2m2 0h4m1 0h2m1 0h1m2 0h2m1 0h7M7 20.5h5m2 0h3m1 0h4m1 0h2m1 0h1m1 0h3m1 0h1m3 0h1m1 0h2M2 21.5h2m1 0h3m2 0h3m2 0h2m1 0h1m1 0h2m4 0h2m1 0h2m4 0h2m1 0h2M2 22.5h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h4m2 0h1m3 0h1m5 0h3m2 0h1m2 0h2M4 23.5h2m1 0h1m1 0h3m3 0h1m1 0h1m2 0h2m2 0h1m3 0h1m1 0h1m2 0h6m1 0h3M2 24.5h1m2 0h2m1 0h1m2 0h1m2 0h1m1 0h1m3 0h1m1 0h2m3 0h3m4 0h2m1 0h1m1 0h2M2 25.5h2m3 0h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h4m1 0h1m1 0h1m1 0h1m7 0h2m1 0h1M2 26.5h1m2 0h1m2 0h2m1 0h1m1 0h6m1 0h7m1 0h1m1 0h2m1 0h1m6 0h1M2 27.5h5m3 0h1m1 0h2m1 0h1m2 0h3m3 0h1m1 0h3m1 0h1m2 0h1m1 0h5m2 0h1M4 28.5h3m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m3 0h2M6 29.5h2m1 0h3m2 0h1m1 0h1m3 0h1m1 0h2m2 0h1m2 0h2m2 0h2m2 0h1m1 0h1M5 30.5h2m1 0h1m1 0h2m1 0h1m4 0h1m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1m3 0h1m1 0h2M2 31.5h2m13 0h1m1 0h4m4 0h3m2 0h2m1 0h5m1 0h2M2 32.5h1m1 0h3m1 0h4m4 0h1m1 0h1m3 0h3m2 0h6m2 0h2m1 0h2m1 0h1M2 33.5h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h6m1 0h3m3 0h7m2 0h1M2 34.5h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h2m1 0h2m5 0h2m1 0h1m1 0h8m1 0h1M10 35.5h2m1 0h1m1 0h1m3 0h3m4 0h1m1 0h1m2 0h2m1 0h1m3 0h1m2 0h2M2 36.5h7m2 0h1m1 0h2m2 0h4m2 0h1m1 0h1m1 0h5m1 0h2m1 0h1m1 0h2M2 37.5h1m5 0h1m2 0h1m4 0h1m1 0h3m5 0h1m2 0h6m3 0h2m2 0h1M2 38.5h1m1 0h3m1 0h1m1 0h1m1 0h3m9 0h2m1 0h1m1 0h1m4 0h5m1 0h2M2 39.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h8m2 0h2m3 0h1m2 0h1m1 0h1m1 0h1m2 0h1M2 40.5h1m1 0h3m1 0h1m1 0h1m5 0h1m2 0h1m3 0h7m1 0h1m1 0h7m1 0h1M2 41.5h1m5 0h1m2 0h3m3 0h1m1 0h1m1 0h2m1 0h5m3 0h1m1 0h1m3 0h2m1 0h1M2 42.5h7m2 0h1m1 0h1m3 0h4m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h5"/></svg>
+          <div class="qr-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.6 2.8C12.9 7.8 8.9 9.7 7.4 13.7C6.3 16.7 7.7 20.4 10.8 21.8C9.9 19.8 10.4 17.5 12.1 15.9C12.1 18.1 13.7 19.3 13.8 21.5C16.3 20 17.5 17 16.8 13.9C16.2 11.2 14.5 9.2 14.3 6.7C13.6 7.4 13.1 8.2 12.7 8.9C13.1 6.8 13.2 4.7 12.6 2.8Z" fill="#ffffff" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <p class="scan-cta">Наведите камеру телефона</p>
+    </section>
+
+    <footer class="footer">
+      <div class="channels">
+        <span class="chip">
+          <svg viewBox="0 0 6350 6350" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true">
+            <path fill="#000000" d="M3162.72 6350c1746.3,0 3175,-1422.4 3175,-3175 0,-1752.6 -1428.7,-3175 -3175,-3175 -1752.6,0 -3175,1422.4 -3175,3175 0,1752.6 1422.4,3175 3175,3175z"/>
+            <path fill="#ffffff" d="M3162.72 992.2c1091.4,0 1832.2,840.1 1832.2,1746.3 0,363.8 -79.4,681.3 -264.6,1078.2 -1084.8,0 -1283.2,721 -1329.5,1203.9l-33.1 337.3 -410 -0.1 -33.1 -337.3c-46.3,-482.9 -244.7,-1203.9 -1329.5,-1203.9 -185.2,-396.9 -264.6,-714.4 -264.6,-1078.2 0,-906.2 740.8,-1746.3 1832.2,-1746.3l0 0.1z"/>
+          </svg>
+          2ГИС
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#000000" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          WhatsApp
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#000000" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
+          </svg>
+          TikTok
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.9" fill="#000000" stroke="none" />
+          </svg>
+          Instagram
+        </span>
+      </div>
+
+      <div class="phone-strip">
+        <svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        <span>+7 707 577 94 94</span>
+      </div>
+    </footer>
+  </main>
+</div>
+    <div class="cut-line" aria-hidden="true"></div>
+    <span class="scissor scissor--top" aria-hidden="true">&#9986;</span>
+    <span class="scissor scissor--bottom" aria-hidden="true">&#9986;</span>
+    <div class="slot">
+  <main class="poster">
+    <div class="frame" aria-hidden="true"></div>
+
+    <svg class="snow-layer" viewBox="0 0 148 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g stroke="#000000" stroke-width="0.45" stroke-linecap="round" opacity="0.28">
+        <g transform="translate(15,82) scale(1.05)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(133,86) scale(0.95)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(14,126) scale(0.85)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(134,132) scale(0.9)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(21,152) scale(0.6)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(127,154) scale(0.6)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+      </g>
+      <g fill="#000000" opacity="0.42">
+        <circle cx="17" cy="105" r="0.75"/>
+        <circle cx="131" cy="110" r="0.75"/>
+        <circle cx="11" cy="64" r="0.6"/>
+        <circle cx="137" cy="63" r="0.6"/>
+        <path d="M12 100l0.8 1.8 1.8 0.8-1.8 0.8-0.8 1.8-0.8-1.8-1.8-0.8 1.8-0.8z"/>
+        <path d="M135 103l0.8 1.8 1.8 0.8-1.8 0.8-0.8 1.8-0.8-1.8-1.8-0.8 1.8-0.8z"/>
+      </g>
+    </svg>
+
+    <header class="header">
+      <div class="logo-plate">
+        <div class="bulbs" aria-hidden="true">
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        </div>
+        <img class="logo-img" src="assets/mangal-logo-santa-bw.png" alt="Mangal House" />
+      </div>
+    </header>
+
+    <section class="qr-section" aria-label="QR-код Mangal House">
+      <div class="qr-wrap">
+        <span class="corner corner--tl" aria-hidden="true"></span>
+        <span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span>
+        <span class="corner corner--br" aria-hidden="true"></span>
+        <div class="qr-plate">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h45v45H0z"/><path stroke="#000000" d="M2 2.5h7m1 0h1m2 0h5m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h7M2 3.5h1m5 0h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m2 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h1m1 0h2m4 0h2m3 0h3m2 0h7m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m4 0h1m2 0h1m2 0h1m3 0h1m2 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h5m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m1 0h2m3 0h1m2 0h1m1 0h1m1 0h8m4 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h1m2 0h2m2 0h2m4 0h3m2 0h2m2 0h1m1 0h1M4 10.5h3m1 0h1m1 0h8m1 0h2m1 0h1m3 0h2m2 0h2m3 0h3m2 0h3M3 11.5h1m1 0h3m1 0h2m1 0h1m3 0h4m1 0h1m2 0h1m1 0h1m1 0h1m1 0h9m1 0h3M3 12.5h1m4 0h1m1 0h1m1 0h1m3 0h6m1 0h2m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1M2 13.5h1m2 0h1m3 0h5m3 0h1m1 0h7m1 0h1m4 0h4m1 0h3m1 0h2M5 14.5h1m1 0h2m4 0h2m1 0h2m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h3M3 15.5h2m1 0h1m2 0h1m2 0h3m3 0h6m1 0h2m2 0h2m4 0h2m1 0h2m1 0h2M2 16.5h2m2 0h3m5 0h2m2 0h3m2 0h1m3 0h2m5 0h2m1 0h2m1 0h1M2 17.5h1m2 0h3m4 0h1m4 0h1m2 0h3m1 0h1m2 0h2m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1M4 18.5h1m1 0h3m1 0h1m1 0h1m1 0h5m1 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1M3 19.5h5m1 0h1m3 0h2m3 0h2m2 0h4m1 0h2m1 0h1m2 0h2m1 0h7M7 20.5h5m2 0h3m1 0h4m1 0h2m1 0h1m1 0h3m1 0h1m3 0h1m1 0h2M2 21.5h2m1 0h3m2 0h3m2 0h2m1 0h1m1 0h2m4 0h2m1 0h2m4 0h2m1 0h2M2 22.5h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h4m2 0h1m3 0h1m5 0h3m2 0h1m2 0h2M4 23.5h2m1 0h1m1 0h3m3 0h1m1 0h1m2 0h2m2 0h1m3 0h1m1 0h1m2 0h6m1 0h3M2 24.5h1m2 0h2m1 0h1m2 0h1m2 0h1m1 0h1m3 0h1m1 0h2m3 0h3m4 0h2m1 0h1m1 0h2M2 25.5h2m3 0h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h4m1 0h1m1 0h1m1 0h1m7 0h2m1 0h1M2 26.5h1m2 0h1m2 0h2m1 0h1m1 0h6m1 0h7m1 0h1m1 0h2m1 0h1m6 0h1M2 27.5h5m3 0h1m1 0h2m1 0h1m2 0h3m3 0h1m1 0h3m1 0h1m2 0h1m1 0h5m2 0h1M4 28.5h3m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m3 0h2M6 29.5h2m1 0h3m2 0h1m1 0h1m3 0h1m1 0h2m2 0h1m2 0h2m2 0h2m2 0h1m1 0h1M5 30.5h2m1 0h1m1 0h2m1 0h1m4 0h1m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1m3 0h1m1 0h2M2 31.5h2m13 0h1m1 0h4m4 0h3m2 0h2m1 0h5m1 0h2M2 32.5h1m1 0h3m1 0h4m4 0h1m1 0h1m3 0h3m2 0h6m2 0h2m1 0h2m1 0h1M2 33.5h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h6m1 0h3m3 0h7m2 0h1M2 34.5h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h2m1 0h2m5 0h2m1 0h1m1 0h8m1 0h1M10 35.5h2m1 0h1m1 0h1m3 0h3m4 0h1m1 0h1m2 0h2m1 0h1m3 0h1m2 0h2M2 36.5h7m2 0h1m1 0h2m2 0h4m2 0h1m1 0h1m1 0h5m1 0h2m1 0h1m1 0h2M2 37.5h1m5 0h1m2 0h1m4 0h1m1 0h3m5 0h1m2 0h6m3 0h2m2 0h1M2 38.5h1m1 0h3m1 0h1m1 0h1m1 0h3m9 0h2m1 0h1m1 0h1m4 0h5m1 0h2M2 39.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h8m2 0h2m3 0h1m2 0h1m1 0h1m1 0h1m2 0h1M2 40.5h1m1 0h3m1 0h1m1 0h1m5 0h1m2 0h1m3 0h7m1 0h1m1 0h7m1 0h1M2 41.5h1m5 0h1m2 0h3m3 0h1m1 0h1m1 0h2m1 0h5m3 0h1m1 0h1m3 0h2m1 0h1M2 42.5h7m2 0h1m1 0h1m3 0h4m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h5"/></svg>
+          <div class="qr-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.6 2.8C12.9 7.8 8.9 9.7 7.4 13.7C6.3 16.7 7.7 20.4 10.8 21.8C9.9 19.8 10.4 17.5 12.1 15.9C12.1 18.1 13.7 19.3 13.8 21.5C16.3 20 17.5 17 16.8 13.9C16.2 11.2 14.5 9.2 14.3 6.7C13.6 7.4 13.1 8.2 12.7 8.9C13.1 6.8 13.2 4.7 12.6 2.8Z" fill="#ffffff" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <p class="scan-cta">Наведите камеру телефона</p>
+    </section>
+
+    <footer class="footer">
+      <div class="channels">
+        <span class="chip">
+          <svg viewBox="0 0 6350 6350" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true">
+            <path fill="#000000" d="M3162.72 6350c1746.3,0 3175,-1422.4 3175,-3175 0,-1752.6 -1428.7,-3175 -3175,-3175 -1752.6,0 -3175,1422.4 -3175,3175 0,1752.6 1422.4,3175 3175,3175z"/>
+            <path fill="#ffffff" d="M3162.72 992.2c1091.4,0 1832.2,840.1 1832.2,1746.3 0,363.8 -79.4,681.3 -264.6,1078.2 -1084.8,0 -1283.2,721 -1329.5,1203.9l-33.1 337.3 -410 -0.1 -33.1 -337.3c-46.3,-482.9 -244.7,-1203.9 -1329.5,-1203.9 -185.2,-396.9 -264.6,-714.4 -264.6,-1078.2 0,-906.2 740.8,-1746.3 1832.2,-1746.3l0 0.1z"/>
+          </svg>
+          2ГИС
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#000000" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          WhatsApp
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#000000" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
+          </svg>
+          TikTok
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.9" fill="#000000" stroke="none" />
+          </svg>
+          Instagram
+        </span>
+      </div>
+
+      <div class="phone-strip">
+        <svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        <span>+7 707 577 94 94</span>
+      </div>
+    </footer>
+  </main>
+</div>
+  </div>
+</body>
+</html>
