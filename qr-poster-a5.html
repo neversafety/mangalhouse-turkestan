@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mangal House Turkestan — Новогодний QR-постер A5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A5 portrait;
+      margin: 0;
+    }
+
+    :root {
+      --bg: #080709;
+      --ink: #fffaf2;
+      --ink-muted: #d2c4b6;
+      --gold: #f0c068;
+      --ember: #ff5522;
+      --red: #d92626;
+      --pine: #2f8a52;
+      --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 148mm;
+      height: 210mm;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      overflow: hidden;
+    }
+
+    .poster {
+      width: 148mm;
+      height: 210mm;
+      padding: 8mm 8mm 7mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 88% 36% at 50% 18%, rgba(255, 68, 22, 0.30), transparent 68%),
+        radial-gradient(ellipse 52% 28% at 14% 26%, rgba(240, 192, 104, 0.20), transparent 72%),
+        radial-gradient(ellipse 54% 30% at 88% 42%, rgba(47, 138, 82, 0.22), transparent 72%),
+        radial-gradient(ellipse 68% 28% at 18% 82%, rgba(217, 38, 38, 0.20), transparent 72%),
+        radial-gradient(ellipse 72% 26% at 82% 86%, rgba(240, 192, 104, 0.16), transparent 72%),
+        linear-gradient(180deg, #0c0709 0%, #090708 55%, #160c0a 100%);
+    }
+
+    /* Decorative double frame */
+    .frame {
+      position: absolute;
+      inset: 4.5mm;
+      border: 0.6mm solid rgba(240, 192, 104, 0.68);
+      border-radius: 5mm;
+      pointer-events: none;
+      z-index: 2;
+      box-shadow: 0 0 8mm rgba(255, 85, 34, 0.18) inset;
+    }
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 1.5mm;
+      border: 0.25mm dashed rgba(255, 110, 50, 0.5);
+      border-radius: 3.6mm;
+    }
+
+    /* Garland string lights across top */
+    .garland {
+      position: absolute;
+      top: 3mm;
+      left: 6mm;
+      right: 6mm;
+      height: 11mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      z-index: 3;
+    }
+    .garland::before {
+      content: "";
+      position: absolute;
+      top: 2mm;
+      left: -2mm;
+      right: -2mm;
+      height: 4.2mm;
+      border-bottom: 0.45mm solid #2b2320;
+      border-radius: 50%;
+    }
+    .bulb {
+      width: 2.8mm;
+      height: 3.7mm;
+      margin-top: 4.2mm;
+      border-radius: 50% 50% 44% 44%;
+      background: #ffebaa;
+      box-shadow: 0 0 3mm 1mm rgba(255, 214, 112, 0.9), 0 0 6mm 1.5mm rgba(255, 145, 45, 0.45);
+    }
+    .bulb:nth-child(3n) {
+      background: #ff9c7a;
+      box-shadow: 0 0 3mm 1mm rgba(255, 86, 42, 0.9), 0 0 5.5mm 1.5mm rgba(255, 50, 20, 0.45);
+    }
+    .bulb:nth-child(4n) {
+      background: #a2ffc6;
+      box-shadow: 0 0 3mm 1mm rgba(72, 224, 128, 0.8), 0 0 5mm 1.2mm rgba(47, 138, 82, 0.4);
+    }
+    .bulb:nth-child(2n) { margin-top: 5.8mm; }
+
+    /* Snowflakes overlay across entire poster */
+    .snow-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Header */
+    .header {
+      margin-top: 9mm;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 4;
+    }
+
+    .logo-wrap {
+      width: 118mm;
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .logo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 8% 6%;
+      background: radial-gradient(circle, rgba(255, 72, 22, 0.42) 0%, rgba(255, 198, 52, 0.16) 45%, transparent 72%);
+      filter: blur(6mm);
+      z-index: 0;
+    }
+    .logo-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 5mm rgba(255, 78, 30, 0.48));
+    }
+
+    .ribbon {
+      margin-top: 3mm;
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5mm;
+      padding: 1.8mm 5.5mm;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(196, 30, 30, 0.35), rgba(240, 192, 104, 0.25), rgba(35, 118, 66, 0.35));
+      border: 0.35mm solid rgba(240, 192, 104, 0.65);
+      color: var(--gold);
+      font-size: 3mm;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* QR Stage */
+    .qr-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3.4mm;
+      position: relative;
+      z-index: 4;
+    }
+
+    .qr-wrap {
+      position: relative;
+      padding: 3.8mm;
+      border-radius: 7mm;
+      background: linear-gradient(145deg, #271a16, #140f0e);
+      border: 0.55mm solid rgba(240, 192, 104, 0.72);
+      box-shadow:
+        0 6mm 18mm rgba(0, 0, 0, 0.65),
+        0 0 12mm rgba(255, 85, 34, 0.25);
+    }
+
+    .corner {
+      position: absolute;
+      width: 8mm;
+      height: 8mm;
+      border-color: var(--ember);
+      border-style: solid;
+      border-width: 0;
+    }
+    .corner--tl { top: -0.7mm; left: -0.7mm; border-top-width: 1mm; border-left-width: 1mm; border-top-left-radius: 7mm; }
+    .corner--tr { top: -0.7mm; right: -0.7mm; border-top-width: 1mm; border-right-width: 1mm; border-top-right-radius: 7mm; }
+    .corner--bl { bottom: -0.7mm; left: -0.7mm; border-bottom-width: 1mm; border-left-width: 1mm; border-bottom-left-radius: 7mm; }
+    .corner--br { bottom: -0.7mm; right: -0.7mm; border-bottom-width: 1mm; border-right-width: 1mm; border-bottom-right-radius: 7mm; }
+
+    .qr-plate {
+      width: 66mm;
+      height: 66mm;
+      background: #ffffff;
+      border-radius: 4mm;
+      padding: 2.8mm;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .qr-plate svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-badge {
+      position: absolute;
+      width: 11.5mm;
+      height: 11.5mm;
+      border-radius: 2.8mm;
+      background: #140f0e;
+      border: 0.8mm solid #ffffff;
+      display: grid;
+      place-items: center;
+    }
+    .qr-badge svg {
+      width: 6.5mm;
+      height: 6.5mm;
+    }
+
+    .scan-cta {
+      font-size: 4.9mm;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      text-shadow: 0 0 4mm rgba(255, 85, 34, 0.35);
+    }
+    .scan-sub {
+      margin-top: -1.8mm;
+      font-size: 3.1mm;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3.2mm;
+      margin-bottom: 3.5mm;
+      position: relative;
+      z-index: 4;
+    }
+
+    .channels {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3.5mm;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 2mm;
+      padding: 1.8mm 3.4mm;
+      border-radius: 999px;
+      background: rgba(24, 19, 18, 0.92);
+      border: 0.35mm solid rgba(240, 192, 104, 0.48);
+      font-size: 3.1mm;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 2mm 6mm rgba(0, 0, 0, 0.45);
+    }
+
+    .chip img {
+      width: 5.2mm;
+      height: 5.2mm;
+      border-radius: 1.2mm;
+      display: block;
+    }
+
+    .chip--2gis img {
+      background: transparent;
+      border-radius: 50%;
+      padding: 0;
+    }
+
+    .contest-pill {
+      width: 118mm;
+      padding: 3mm 4.4mm;
+      border-radius: 3.8mm;
+      background: linear-gradient(135deg, rgba(224, 58, 30, 0.34) 0%, rgba(240, 192, 104, 0.20) 55%, rgba(24, 15, 12, 0.94) 100%);
+      border: 0.4mm solid rgba(255, 130, 56, 0.72);
+      box-shadow: 0 0 8mm rgba(255, 85, 34, 0.25);
+      font-size: 3.2mm;
+      line-height: 1.35;
+      color: #fff2e6;
+      font-weight: 600;
+    }
+    .contest-pill strong {
+      color: #ffd57a;
+      font-weight: 800;
+    }
+
+    .handle {
+      font-size: 3mm;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <div class="frame" aria-hidden="true"></div>
+
+    <!-- Festive string lights matching storefront -->
+    <div class="garland" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span>
+    </div>
+
+    <!-- Crisp vector snowflakes + snow dots layer -->
+    <svg class="snow-layer" viewBox="0 0 148 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Larger snowflakes -->
+      <g stroke="#ffffff" stroke-width="0.45" stroke-linecap="round" opacity="0.52">
+        <g transform="translate(15,28) scale(0.9)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(133,33) scale(0.75)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(18,95) scale(1.05)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(131,108) scale(0.95)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(16,158) scale(0.8)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(132,162) scale(0.85)"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(26,70) scale(0.55)" opacity="0.65"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(122,74) scale(0.6)" opacity="0.65"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(24,132) scale(0.55)" opacity="0.7"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+        <g transform="translate(124,136) scale(0.6)" opacity="0.7"><path d="M0-5v10M-5 0h10M-3.5-3.5l7 7M3.5-3.5l-7 7"/></g>
+      </g>
+      <!-- Falling snow dots -->
+      <g fill="#fffaf2">
+        <circle cx="11" cy="19" r="0.8" opacity="0.65"/>
+        <circle cx="34" cy="16" r="0.6" opacity="0.5"/>
+        <circle cx="58" cy="14" r="0.9" opacity="0.6"/>
+        <circle cx="91" cy="17" r="0.7" opacity="0.55"/>
+        <circle cx="118" cy="15" r="0.85" opacity="0.65"/>
+        <circle cx="139" cy="21" r="0.6" opacity="0.5"/>
+        <circle cx="9" cy="48" r="0.9" opacity="0.55"/>
+        <circle cx="24" cy="54" r="0.6" opacity="0.45"/>
+        <circle cx="127" cy="52" r="0.7" opacity="0.5"/>
+        <circle cx="138" cy="60" r="1.0" opacity="0.65"/>
+        <circle cx="12" cy="79" r="0.7" opacity="0.6"/>
+        <circle cx="31" cy="84" r="0.55" opacity="0.45"/>
+        <circle cx="119" cy="88" r="0.6" opacity="0.5"/>
+        <circle cx="136" cy="83" r="0.85" opacity="0.65"/>
+        <circle cx="10" cy="118" r="0.9" opacity="0.65"/>
+        <circle cx="28" cy="114" r="0.6" opacity="0.5"/>
+        <circle cx="121" cy="120" r="0.7" opacity="0.55"/>
+        <circle cx="137" cy="126" r="0.9" opacity="0.6"/>
+        <circle cx="13" cy="145" r="0.7" opacity="0.6"/>
+        <circle cx="29" cy="149" r="0.55" opacity="0.45"/>
+        <circle cx="118" cy="148" r="0.65" opacity="0.5"/>
+        <circle cx="137" cy="146" r="0.8" opacity="0.6"/>
+        <circle cx="12" cy="182" r="0.85" opacity="0.55"/>
+        <circle cx="28" cy="192" r="0.6" opacity="0.5"/>
+        <circle cx="52" cy="199" r="0.7" opacity="0.45"/>
+        <circle cx="96" cy="198" r="0.7" opacity="0.5"/>
+        <circle cx="120" cy="191" r="0.6" opacity="0.5"/>
+        <circle cx="136" cy="180" r="0.85" opacity="0.55"/>
+      </g>
+      <!-- Subtle festive gold sparkles -->
+      <g fill="#f0c068" opacity="0.75">
+        <path d="M22 40l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z"/>
+        <path d="M126 42l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z"/>
+        <path d="M21 120l0.8 1.8 1.8 0.8-1.8 0.8-0.8 1.8-0.8-1.8-1.8-0.8 1.8-0.8z"/>
+        <path d="M127 122l0.8 1.8 1.8 0.8-1.8 0.8-0.8 1.8-0.8-1.8-1.8-0.8 1.8-0.8z"/>
+      </g>
+    </svg>
+
+    <header class="header">
+      <div class="logo-wrap">
+        <img class="logo-img" src="assets/mangal-logo-santa.png" alt="Mangal House" />
+      </div>
+      <span class="ribbon">✦ г. Туркестан · С Новым годом ✦</span>
+    </header>
+
+    <section class="qr-section" aria-label="QR-код для перехода на страницу Mangal House Turkestan">
+      <div class="qr-wrap">
+        <span class="corner corner--tl" aria-hidden="true"></span>
+        <span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span>
+        <span class="corner corner--br" aria-hidden="true"></span>
+        <div class="qr-plate">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h45v45H0z"/><path stroke="#141210" d="M2 2.5h7m1 0h1m2 0h5m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h7M2 3.5h1m5 0h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m2 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h1m1 0h2m4 0h2m3 0h3m2 0h7m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m4 0h1m2 0h1m2 0h1m3 0h1m2 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h5m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m1 0h2m3 0h1m2 0h1m1 0h1m1 0h8m4 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h1m2 0h2m2 0h2m4 0h3m2 0h2m2 0h1m1 0h1M4 10.5h3m1 0h1m1 0h8m1 0h2m1 0h1m3 0h2m2 0h2m3 0h3m2 0h3M3 11.5h1m1 0h3m1 0h2m1 0h1m3 0h4m1 0h1m2 0h1m1 0h1m1 0h1m1 0h9m1 0h3M3 12.5h1m4 0h1m1 0h1m1 0h1m3 0h6m1 0h2m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1M2 13.5h1m2 0h1m3 0h5m3 0h1m1 0h7m1 0h1m4 0h4m1 0h3m1 0h2M5 14.5h1m1 0h2m4 0h2m1 0h2m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h3M3 15.5h2m1 0h1m2 0h1m2 0h3m3 0h6m1 0h2m2 0h2m4 0h2m1 0h2m1 0h2M2 16.5h2m2 0h3m5 0h2m2 0h3m2 0h1m3 0h2m5 0h2m1 0h2m1 0h1M2 17.5h1m2 0h3m4 0h1m4 0h1m2 0h3m1 0h1m2 0h2m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1M4 18.5h1m1 0h3m1 0h1m1 0h1m1 0h5m1 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1M3 19.5h5m1 0h1m3 0h2m3 0h2m2 0h4m1 0h2m1 0h1m2 0h2m1 0h7M7 20.5h5m2 0h3m1 0h4m1 0h2m1 0h1m1 0h3m1 0h1m3 0h1m1 0h2M2 21.5h2m1 0h3m2 0h3m2 0h2m1 0h1m1 0h2m4 0h2m1 0h2m4 0h2m1 0h2M2 22.5h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h4m2 0h1m3 0h1m5 0h3m2 0h1m2 0h2M4 23.5h2m1 0h1m1 0h3m3 0h1m1 0h1m2 0h2m2 0h1m3 0h1m1 0h1m2 0h6m1 0h3M2 24.5h1m2 0h2m1 0h1m2 0h1m2 0h1m1 0h1m3 0h1m1 0h2m3 0h3m4 0h2m1 0h1m1 0h2M2 25.5h2m3 0h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h4m1 0h1m1 0h1m1 0h1m7 0h2m1 0h1M2 26.5h1m2 0h1m2 0h2m1 0h1m1 0h6m1 0h7m1 0h1m1 0h2m1 0h1m6 0h1M2 27.5h5m3 0h1m1 0h2m1 0h1m2 0h3m3 0h1m1 0h3m1 0h1m2 0h1m1 0h5m2 0h1M4 28.5h3m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m3 0h2M6 29.5h2m1 0h3m2 0h1m1 0h1m3 0h1m1 0h2m2 0h1m2 0h2m2 0h2m2 0h1m1 0h1M5 30.5h2m1 0h1m1 0h2m1 0h1m4 0h1m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1m3 0h1m1 0h2M2 31.5h2m13 0h1m1 0h4m4 0h3m2 0h2m1 0h5m1 0h2M2 32.5h1m1 0h3m1 0h4m4 0h1m1 0h1m3 0h3m2 0h6m2 0h2m1 0h2m1 0h1M2 33.5h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h6m1 0h3m3 0h7m2 0h1M2 34.5h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h2m1 0h2m5 0h2m1 0h1m1 0h8m1 0h1M10 35.5h2m1 0h1m1 0h1m3 0h3m4 0h1m1 0h1m2 0h2m1 0h1m3 0h1m2 0h2M2 36.5h7m2 0h1m1 0h2m2 0h4m2 0h1m1 0h1m1 0h5m1 0h2m1 0h1m1 0h2M2 37.5h1m5 0h1m2 0h1m4 0h1m1 0h3m5 0h1m2 0h6m3 0h2m2 0h1M2 38.5h1m1 0h3m1 0h1m1 0h1m1 0h3m9 0h2m1 0h1m1 0h1m4 0h5m1 0h2M2 39.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h8m2 0h2m3 0h1m2 0h1m1 0h1m1 0h1m2 0h1M2 40.5h1m1 0h3m1 0h1m1 0h1m5 0h1m2 0h1m3 0h7m1 0h1m1 0h7m1 0h1M2 41.5h1m5 0h1m2 0h3m3 0h1m1 0h1m1 0h2m1 0h5m3 0h1m1 0h1m3 0h2m1 0h1M2 42.5h7m2 0h1m1 0h1m3 0h4m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h5"/></svg>
+          <div class="qr-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.6 2.8C12.9 7.8 8.9 9.7 7.4 13.7C6.3 16.7 7.7 20.4 10.8 21.8C9.9 19.8 10.4 17.5 12.1 15.9C12.1 18.1 13.7 19.3 13.8 21.5C16.3 20 17.5 17 16.8 13.9C16.2 11.2 14.5 9.2 14.3 6.7C13.6 7.4 13.1 8.2 12.7 8.9C13.1 6.8 13.2 4.7 12.6 2.8Z" fill="#ff5522" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <p class="scan-cta">Наведите камеру телефона</p>
+      <p class="scan-sub">2ГИС, TikTok и Instagram откроются в одном месте</p>
+    </section>
+
+    <footer class="footer">
+      <div class="channels">
+        <span class="chip chip--2gis">
+          <img src="assets/2gis-icon.svg" alt="2ГИС" />
+          2ГИС
+        </span>
+        <span class="chip">
+          <img src="assets/tiktok-icon.svg" alt="TikTok" />
+          TikTok
+        </span>
+        <span class="chip">
+          <img src="assets/instagram-color.svg" alt="Instagram" />
+          Instagram
+        </span>
+      </div>
+
+      <div class="contest-pill">
+        <strong>★ Проводится конкурс!</strong> Подробности под последним постом в Instagram.
+      </div>
+
+      <p class="handle">@mangalhouse_turkestan</p>
+    </footer>
+  </main>
+</body>
+</html>
